@@ -1,7 +1,7 @@
 <?php
 // Shared by the on-screen tables and their Excel downloads.
 function card_report(PDO $db, string $q): array {
-    $sql='SELECT c.*,co.name contractor FROM cards c JOIN contractors co ON co.id=c.contractor_id'; $params=[];
+    $sql='SELECT c.*,co.name contractor, mc.name main_contractor, co.parent_id main_contractor_id, issuer.username issuer_username FROM cards c JOIN contractors co ON co.id=c.contractor_id JOIN main_contractors mc ON mc.id=co.parent_id JOIN users issuer ON issuer.id=c.created_by'; $params=[];
     if ($q!=='') { $sql.=' WHERE c.first_name LIKE ? OR c.last_name LIKE ? OR c.national_code LIKE ? OR c.barcode LIKE ? OR CONCAT(c.first_name, " ", c.last_name) LIKE ?'; $params=array_fill(0,5,'%'.digits($q).'%'); }
     $sql.=' ORDER BY c.created_at DESC,c.id DESC'; $s=$db->prepare($sql); $s->execute($params); return $s->fetchAll();
 }
