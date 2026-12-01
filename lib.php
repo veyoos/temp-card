@@ -78,3 +78,10 @@ function barcode_svg($value): string {
 }
 function photo_upload($existing=''): string { if(empty($_FILES['photo']['name'])) { if($existing && is_file(__DIR__.'/uploads/'.basename($existing)))return $existing; throw new Exception('عکس پرسنلی را انتخاب کنید.'); } $f=$_FILES['photo']; if($f['error']!==UPLOAD_ERR_OK || $f['size']>3*1024*1024)throw new Exception('حجم عکس باید کمتر از ۳ مگابایت باشد.'); $type=(new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']); $ext=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp'][$type]??null; if(!$ext || !getimagesize($f['tmp_name']))throw new Exception('فقط عکس JPG، PNG یا WebP مجاز است.'); $name=bin2hex(random_bytes(16)).'.'.$ext; if(!move_uploaded_file($f['tmp_name'],__DIR__.'/uploads/'.$name))throw new Exception('ذخیره عکس ناموفق بود.'); return $name; }
 function mb_substr_fallback($s): string { return function_exists('mb_substr') ? mb_substr($s,0,1,'UTF-8') : (preg_match('/^./us',$s,$m)?$m[0]:'U'); }
+function permit_image_upload(array $file): array {
+    if (($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK || ($file['size']??0)<1 || $file['size']>3*1024*1024 || !is_uploaded_file($file['tmp_name']??'')) throw new Exception('عکس مجوز را با حجم حداکثر ۳ مگابایت انتخاب کنید.');
+    $mime=(new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (!in_array($mime,['image/jpeg','image/png','image/webp'],true) || !getimagesize($file['tmp_name'])) throw new Exception('عکس مجوز باید JPG، PNG یا WebP معتبر باشد.');
+    $bytes=file_get_contents($file['tmp_name']); if ($bytes===false) throw new Exception('خواندن عکس مجوز ناموفق بود.');
+    return [$bytes,$mime];
+}

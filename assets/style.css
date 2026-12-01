@@ -46,3 +46,4 @@
 .contractor-search[hidden],.contractor-search-status[hidden]{display:none}
 .contractor-picker select[size]{height:auto;min-height:8em}
 .contractor-search-status{display:block;color:#8996ac;font-size:12px;margin-top:6px}
+.permit-fields{border:1px solid #d7e2ef;border-radius:12px;padding:15px;min-width:0}.permit-fields legend{font-weight:700;color:#526782}.permit-fields em{color:#e16a70;font-style:normal}.permit-options{display:flex;gap:22px;margin-bottom:12px}.permit-options label{display:flex;align-items:center;gap:7px}.permit-options input[type=radio]{width:auto;margin:0;box-shadow:none}.permit-fields [hidden]{display:none}.permit-detail{margin-top:20px;padding:12px;color:#526782;background:#e8eef8;border-radius:10px}.permit-detail a{color:#2c65d9}
