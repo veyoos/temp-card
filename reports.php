@@ -14,7 +14,7 @@ function report_matches(string $query, array $values): bool {
     return false;
 }
 function card_report_matches(array $c,string $q): bool {
-    $permit=($c['permit_type']??'')==='arat' ? 'آرات: '.($c['permit_request_number']??'') : (($c['permit_type']??'')==='manual' ? ('دستی'.(!empty($c['has_permit_image'])?' — پیوست':'')) : 'ثبت‌نشده');
+    $permit=($c['permit_type']??'')==='arat' ? ('آرات'.(!empty($c['permit_request_number']) ? ': '.$c['permit_request_number'] : '')) : (($c['permit_type']??'')==='manual' ? ('دستی'.(!empty($c['has_permit_image'])?' — پیوست':'')) : 'ثبت‌نشده');
     return report_matches($q,[$c['first_name'],$c['last_name'],$c['first_name'].' '.$c['last_name'],$c['national_code'],$c['barcode'],$c['main_contractor'],$c['contractor'],$c['issuer_username'],$c['job_title'],$permit,jalali($c['created_at']),jalali($c['start_date']),jalali($c['end_date']),$c['access_area'],card_status($c)[0]]);
 }
 function log_report_matches(array $l,string $q): bool {

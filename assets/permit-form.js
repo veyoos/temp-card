@@ -10,7 +10,7 @@
     const selected=form.querySelector('input[name="permit_type"]:checked');
     const type=selected?selected.value:'';
     arat.hidden=type!=='arat'; manual.hidden=type!=='manual';
-    number.required=type==='arat'; image.required=type==='manual'&&!existing;
+    number.required=false; image.required=type==='manual'&&!existing;
     number.disabled=type!=='arat'; image.disabled=type!=='manual';
   }
   radios.forEach(radio=>radio.addEventListener('change',update));update();
